@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MindMate - Your Daily Mood Journal</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <div class="logo" onclick="showPage('home')">
+        💙 MindMate
+    </div>
+
+    <div class="nav-links">
+
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('history')">Mood History</a>
+        <a onclick="showPage('affirmations')">Affirmations</a>
+        <a onclick="showPage('coping')">Coping Exercises</a>
+        <a onclick="showPage('profile')">Profile</a>
+
+        <button class="theme-btn" onclick="toggleTheme()">☀️</button>
+
+    </div>
+
+    <div class="auth-buttons">
+
+        <button id="loginNavBtn" onclick="showPage('login')">
+            Login
+        </button>
+
+        <button id="logoutNavBtn" onclick="logoutUser()" style="display:none;">
+            Logout
+        </button>
+
+    </div>
+
+</nav>
+
+
+<!-- ================= HOME ================= -->
+
+<section id="home" class="page active">
+
+    <div class="hero">
+
+        <div class="hero-text">
+
+            <div class="heart">💙</div>
+
+            <h1>Welcome to MindMate</h1>
+
+            <p>Your Daily Mood Journal</p>
+
+            <p class="small-text">
+                Understand your feelings. Take a small step toward better well-being.
+            </p>
+
+        </div>
+
+        <div class="mood-box">
+
+            <h2>How are you feeling today?</h2>
+
+            <div class="moods">
+
+                <button onclick="selectMood('Happy','😊')">
+                    😊 <span>Happy</span>
+                </button>
+
+                <button onclick="selectMood('Okay','🙂')">
+                    🙂 <span>Okay</span>
+                </button>
+
+                <button onclick="selectMood('Sad','😔')">
+                    😔 <span>Sad</span>
+                </button>
+
+                <button onclick="selectMood('Angry','😡')">
+                    😡 <span>Angry</span>
+                </button>
+
+                <button onclick="selectMood('Anxious','😟')">
+                    😟 <span>Anxious</span>
+                </button>
+
+            </div>
+
+            <div id="moodMessage" class="mood-message">
+                Select your mood to continue 💙
+            </div>
+
+        </div>
+
+        <div id="moodAffirmation" class="mood-affirmation">
+
+            <h3>💬 A message for you</h3>
+
+            <p id="moodAffirmationText">
+                You are doing better than you think. 🌸
+            </p>
+
+        </div>
+
+        <h2 class="section-title">
+            🌈 Quick Coping Exercises
+        </h2>
+
+        <div class="exercise-grid">
+
+            <div class="exercise-card breathing"
+                 onclick="openBreak('breathing')">
+
+                <div class="exercise-icon">🌬️</div>
+                <h3>Breathing Exercise</h3>
+                <p>Take slow and relaxing breaths.</p>
+                <button>Start →</button>
+
+            </div>
+
+            <div class="exercise-card mindful"
+                 onclick="openBreak('mindful')">
+
+                <div class="exercise-icon">🧘</div>
+                <h3>Mindful Moment</h3>
+                <p>Pause and focus on the present moment.</p>
+                <button>Start →</button>
+
+            </div>
+
+            <div class="exercise-card music"
+                 onclick="openBreak('music')">
+
+                <div class="exercise-icon">🎵</div>
+                <h3>Music Break</h3>
+                <p>Take a short break and enjoy music.</p>
+                <button>Start →</button>
+
+            </div>
+
+            <div class="exercise-card nature"
+                 onclick="openBreak('nature')">
+
+                <div class="exercise-icon">🌿</div>
+                <h3>Nature Break</h3>
+                <p>Look around and connect with nature.</p>
+                <button>Start →</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= HISTORY ================= -->
+
+<section id="history" class="page">
+
+    <div class="content-box">
+
+        <h1>📖 Your Mood History</h1>
+
+        <p>Track your emotions and understand your feelings.</p>
+
+        <div id="historyList"></div>
+
+        <button onclick="clearHistory()" class="clear-btn">
+            Clear History
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= AFFIRMATIONS ================= -->
+
+<section id="affirmations" class="page">
+
+    <div class="content-box">
+
+        <h1>🌸 Daily Affirmations</h1>
+
+        <p id="generalAffirmation">
+            You are capable of wonderful things. 🌸
+        </p>
+
+        <button onclick="newAffirmation()">
+            New Affirmation
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= COPING ================= -->
+
+<section id="coping" class="page">
+
+    <div class="content-box">
+
+        <h1>🌈 Coping Exercises</h1>
+
+        <div class="exercise-grid">
+
+            <div class="exercise-card breathing"
+                 onclick="openBreak('breathing')">
+                <h3>🌬️ Breathing Exercise</h3>
+                <p>Relax with slow breathing.</p>
+                <button>Start →</button>
+            </div>
+
+            <div class="exercise-card mindful"
+                 onclick="openBreak('mindful')">
+                <h3>🧘 Mindful Moment</h3>
+                <p>Focus on the present.</p>
+                <button>Start →</button>
+            </div>
+
+            <div class="exercise-card music"
+                 onclick="openBreak('music')">
+                <h3>🎵 Music Break</h3>
+                <p>Enjoy your favourite music.</p>
+                <button>Start →</button>
+            </div>
+
+            <div class="exercise-card nature"
+                 onclick="openBreak('nature')">
+                <h3>🌿 Nature Break</h3>
+                <p>Connect with nature.</p>
+                <button>Start →</button>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PROFILE ================= -->
+
+<section id="profile" class="page">
+
+    <div class="content-box">
+
+        <h1>👤 My Profile</h1>
+
+        <div class="profile-card">
+
+            <div class="profile-icon">👤</div>
+
+            <h2 id="profileName">Guest User</h2>
+
+            <p id="profileEmail">Not logged in</p>
+
+        </div>
+
+        <button onclick="showPage('login')">
+            Login / Sign Up
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= LOGIN ================= -->
+
+<section id="login" class="page">
+
+    <div class="auth-container">
+
+        <h1 id="authTitle">Welcome to MindMate</h1>
+
+        <p id="authSubtitle">Login to continue</p>
+
+        <input type="text" id="nameInput"
+               placeholder="Enter your name"
+               style="display:none;">
+
+        <input type="email" id="emailInput"
+               placeholder="Enter your email">
+
+        <div class="password-box">
+
+            <input type="password" id="passwordInput"
+                   placeholder="Enter your password">
+
+            <button onclick="togglePassword()" id="eyeButton">
+                👁️
+            </button>
+
+        </div>
+
+        <button onclick="handleAuth()" id="authButton">
+            Login
+        </button>
+
+        <p id="switchText">
+            Don't have an account?
+            <button onclick="switchAuthMode()">Sign Up</button>
+        </p>
+
+        <button onclick="googleLogin()" class="google-btn">
+            Continue with Google
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= EXERCISE POPUP ================= -->
+
+<div id="exercisePopup" class="popup">
+
+    <div class="popup-content">
+
+        <button class="close-btn" onclick="closePopup()">✖</button>
+
+        <div id="popupEmoji">🌬️</div>
+
+        <h2 id="popupTitle">Breathing Exercise</h2>
+
+        <p id="popupDescription"></p>
+
+        <h1 id="timer">02:00</h1>
+
+        <p id="timerMessage">Ready when you are 💙</p>
+
+        <button onclick="startTimer()" id="timerButton">
+            ▶️ Start Timer
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= LOGOUT POPUP ================= -->
+
+<div id="logoutPopup" class="popup">
+
+    <div class="popup-content">
+
+        <h2>👋 Logged Out</h2>
+
+        <p>You have successfully logged out of MindMate.</p>
+
+        <button onclick="closeLogoutPopup()">
+            Continue
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <h3>💙 MindMate</h3>
+
+    <p>Your Daily Mood Journal</p>
+
+    <p>Take care of your mind, one day at a time. 🌸</p>
+
+    <p>© 2026 MindMate. All rights reserved.</p>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
